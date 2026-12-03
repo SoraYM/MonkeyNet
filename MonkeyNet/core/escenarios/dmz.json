@@ -1,0 +1,147 @@
+{
+  "name": "Servidor expuesto en DMZ",
+  "description": "Una ruta pública llega a un servicio de aplicación, pero el segmento de datos está restringido.",
+  "nodes": [
+    {
+      "id": "web-01",
+      "name": "WEB-PÚBLICO",
+      "role": "web",
+      "segment": "DMZ",
+      "x": 110,
+      "y": 205,
+      "weaknesses": [
+        "exposed_service"
+      ],
+      "security": 0.18,
+      "criticality": 3
+    },
+    {
+      "id": "proxy",
+      "name": "PROXY",
+      "role": "servidor",
+      "segment": "DMZ",
+      "x": 345,
+      "y": 110,
+      "weaknesses": [
+        "exposed_service"
+      ],
+      "security": 0.28,
+      "criticality": 2
+    },
+    {
+      "id": "app",
+      "name": "APP-INTERNA",
+      "role": "servidor",
+      "segment": "Aplicación",
+      "x": 570,
+      "y": 205,
+      "weaknesses": [
+        "exposed_service",
+        "excessive_trust"
+      ],
+      "security": 0.3,
+      "criticality": 4
+    },
+    {
+      "id": "admin",
+      "name": "ADMIN-01",
+      "role": "administracion",
+      "segment": "Gestión",
+      "x": 340,
+      "y": 345,
+      "weaknesses": [
+        "weak_credentials",
+        "excessive_trust"
+      ],
+      "security": 0.46,
+      "criticality": 4
+    },
+    {
+      "id": "database",
+      "name": "BD-CLIENTES",
+      "role": "base_datos",
+      "segment": "Datos",
+      "x": 840,
+      "y": 205,
+      "weaknesses": [
+        "exposed_service",
+        "excessive_trust"
+      ],
+      "security": 0.38,
+      "criticality": 5
+    },
+    {
+      "id": "backup",
+      "name": "RESPALDO",
+      "role": "servidor",
+      "segment": "Datos",
+      "x": 830,
+      "y": 360,
+      "weaknesses": [
+        "excessive_trust"
+      ],
+      "security": 0.72,
+      "criticality": 4
+    }
+  ],
+  "edges": [
+    {
+      "source": "web-01",
+      "target": "proxy",
+      "protocol": "http",
+      "allowed": true
+    },
+    {
+      "source": "web-01",
+      "target": "app",
+      "protocol": "http",
+      "allowed": false
+    },
+    {
+      "source": "proxy",
+      "target": "app",
+      "protocol": "api",
+      "allowed": true
+    },
+    {
+      "source": "app",
+      "target": "database",
+      "protocol": "api",
+      "allowed": false
+    },
+    {
+      "source": "app",
+      "target": "admin",
+      "protocol": "api",
+      "allowed": false
+    },
+    {
+      "source": "admin",
+      "target": "database",
+      "protocol": "db",
+      "allowed": true
+    },
+    {
+      "source": "database",
+      "target": "backup",
+      "protocol": "db",
+      "allowed": true
+    },
+    {
+      "source": "proxy",
+      "target": "database",
+      "protocol": "api",
+      "allowed": false
+    }
+  ],
+  "entry_id": "web-01",
+  "attack_id": "service",
+  "defense": {
+    "ids_enabled": true,
+    "auto_isolate": false,
+    "sensitivity": 0.65,
+    "alert_threshold": 2
+  },
+  "max_ticks": 12,
+  "seed": 42
+}

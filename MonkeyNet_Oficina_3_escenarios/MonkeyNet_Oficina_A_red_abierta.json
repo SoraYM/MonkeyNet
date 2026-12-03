@@ -1,0 +1,1115 @@
+{
+  "name": "Oficina compartida - A: red abierta",
+  "description": "Cinco departamentos, servidor de impresión y tres impresoras compartidas. Todas las conexiones definidas están permitidas.",
+  "nodes": [
+    {
+      "id": "ven-pc01",
+      "name": "VEN-PC01",
+      "role": "estacion",
+      "segment": "Ventas",
+      "x": 95,
+      "y": 70,
+      "weaknesses": [
+        "unpatched_service",
+        "weak_credentials"
+      ],
+      "security": 0.25,
+      "criticality": 2
+    },
+    {
+      "id": "ven-pc02",
+      "name": "VEN-PC02",
+      "role": "estacion",
+      "segment": "Ventas",
+      "x": 95,
+      "y": 152,
+      "weaknesses": [
+        "unpatched_service",
+        "weak_credentials"
+      ],
+      "security": 0.28,
+      "criticality": 2
+    },
+    {
+      "id": "ven-pc03",
+      "name": "VEN-PC03",
+      "role": "estacion",
+      "segment": "Ventas",
+      "x": 95,
+      "y": 234,
+      "weaknesses": [
+        "unpatched_service",
+        "excessive_trust"
+      ],
+      "security": 0.31,
+      "criticality": 2
+    },
+    {
+      "id": "ven-pc04",
+      "name": "VEN-PC04",
+      "role": "estacion",
+      "segment": "Ventas",
+      "x": 95,
+      "y": 316,
+      "weaknesses": [
+        "unpatched_service"
+      ],
+      "security": 0.34,
+      "criticality": 2
+    },
+    {
+      "id": "ven-srv",
+      "name": "VEN-FILES",
+      "role": "servidor",
+      "segment": "Ventas",
+      "x": 95,
+      "y": 398,
+      "weaknesses": [
+        "unpatched_service",
+        "weak_credentials",
+        "excessive_trust"
+      ],
+      "security": 0.34,
+      "criticality": 3
+    },
+    {
+      "id": "rh-pc01",
+      "name": "RH-PC01",
+      "role": "estacion",
+      "segment": "Recursos humanos",
+      "x": 245,
+      "y": 70,
+      "weaknesses": [
+        "unpatched_service",
+        "weak_credentials"
+      ],
+      "security": 0.3,
+      "criticality": 3
+    },
+    {
+      "id": "rh-pc02",
+      "name": "RH-PC02",
+      "role": "estacion",
+      "segment": "Recursos humanos",
+      "x": 245,
+      "y": 152,
+      "weaknesses": [
+        "unpatched_service",
+        "weak_credentials"
+      ],
+      "security": 0.33,
+      "criticality": 3
+    },
+    {
+      "id": "rh-pc03",
+      "name": "RH-PC03",
+      "role": "estacion",
+      "segment": "Recursos humanos",
+      "x": 245,
+      "y": 234,
+      "weaknesses": [
+        "unpatched_service",
+        "excessive_trust"
+      ],
+      "security": 0.36,
+      "criticality": 3
+    },
+    {
+      "id": "rh-pc04",
+      "name": "RH-PC04",
+      "role": "estacion",
+      "segment": "Recursos humanos",
+      "x": 245,
+      "y": 316,
+      "weaknesses": [
+        "unpatched_service"
+      ],
+      "security": 0.39,
+      "criticality": 3
+    },
+    {
+      "id": "rh-srv",
+      "name": "RH-FILES",
+      "role": "servidor",
+      "segment": "Recursos humanos",
+      "x": 245,
+      "y": 398,
+      "weaknesses": [
+        "unpatched_service",
+        "weak_credentials",
+        "excessive_trust"
+      ],
+      "security": 0.39,
+      "criticality": 4
+    },
+    {
+      "id": "fin-pc01",
+      "name": "FIN-PC01",
+      "role": "estacion",
+      "segment": "Finanzas",
+      "x": 395,
+      "y": 70,
+      "weaknesses": [
+        "unpatched_service",
+        "weak_credentials"
+      ],
+      "security": 0.39,
+      "criticality": 3
+    },
+    {
+      "id": "fin-pc02",
+      "name": "FIN-PC02",
+      "role": "estacion",
+      "segment": "Finanzas",
+      "x": 395,
+      "y": 152,
+      "weaknesses": [
+        "unpatched_service",
+        "weak_credentials"
+      ],
+      "security": 0.42,
+      "criticality": 3
+    },
+    {
+      "id": "fin-pc03",
+      "name": "FIN-PC03",
+      "role": "estacion",
+      "segment": "Finanzas",
+      "x": 395,
+      "y": 234,
+      "weaknesses": [
+        "unpatched_service",
+        "excessive_trust"
+      ],
+      "security": 0.45,
+      "criticality": 3
+    },
+    {
+      "id": "fin-pc04",
+      "name": "FIN-PC04",
+      "role": "estacion",
+      "segment": "Finanzas",
+      "x": 395,
+      "y": 316,
+      "weaknesses": [
+        "weak_credentials"
+      ],
+      "security": 0.48,
+      "criticality": 3
+    },
+    {
+      "id": "fin-srv",
+      "name": "FIN-FILES",
+      "role": "servidor",
+      "segment": "Finanzas",
+      "x": 395,
+      "y": 398,
+      "weaknesses": [
+        "unpatched_service",
+        "weak_credentials",
+        "excessive_trust"
+      ],
+      "security": 0.48,
+      "criticality": 4
+    },
+    {
+      "id": "ops-pc01",
+      "name": "OPS-PC01",
+      "role": "estacion",
+      "segment": "Operaciones",
+      "x": 545,
+      "y": 70,
+      "weaknesses": [
+        "unpatched_service",
+        "weak_credentials"
+      ],
+      "security": 0.33,
+      "criticality": 2
+    },
+    {
+      "id": "ops-pc02",
+      "name": "OPS-PC02",
+      "role": "estacion",
+      "segment": "Operaciones",
+      "x": 545,
+      "y": 152,
+      "weaknesses": [
+        "unpatched_service",
+        "weak_credentials"
+      ],
+      "security": 0.36,
+      "criticality": 2
+    },
+    {
+      "id": "ops-pc03",
+      "name": "OPS-PC03",
+      "role": "estacion",
+      "segment": "Operaciones",
+      "x": 545,
+      "y": 234,
+      "weaknesses": [
+        "unpatched_service",
+        "excessive_trust"
+      ],
+      "security": 0.39,
+      "criticality": 2
+    },
+    {
+      "id": "ops-pc04",
+      "name": "OPS-PC04",
+      "role": "estacion",
+      "segment": "Operaciones",
+      "x": 545,
+      "y": 316,
+      "weaknesses": [
+        "unpatched_service"
+      ],
+      "security": 0.42,
+      "criticality": 2
+    },
+    {
+      "id": "ops-srv",
+      "name": "OPS-FILES",
+      "role": "servidor",
+      "segment": "Operaciones",
+      "x": 545,
+      "y": 398,
+      "weaknesses": [
+        "unpatched_service",
+        "weak_credentials",
+        "excessive_trust"
+      ],
+      "security": 0.42,
+      "criticality": 3
+    },
+    {
+      "id": "ti-pc01",
+      "name": "TI-PC01",
+      "role": "estacion",
+      "segment": "Tecnología",
+      "x": 695,
+      "y": 70,
+      "weaknesses": [
+        "unpatched_service",
+        "weak_credentials"
+      ],
+      "security": 0.45,
+      "criticality": 2
+    },
+    {
+      "id": "ti-pc02",
+      "name": "TI-PC02",
+      "role": "estacion",
+      "segment": "Tecnología",
+      "x": 695,
+      "y": 152,
+      "weaknesses": [
+        "unpatched_service",
+        "weak_credentials"
+      ],
+      "security": 0.48,
+      "criticality": 2
+    },
+    {
+      "id": "ti-pc03",
+      "name": "TI-PC03",
+      "role": "estacion",
+      "segment": "Tecnología",
+      "x": 695,
+      "y": 234,
+      "weaknesses": [
+        "unpatched_service",
+        "excessive_trust"
+      ],
+      "security": 0.51,
+      "criticality": 2
+    },
+    {
+      "id": "ti-pc04",
+      "name": "TI-PC04",
+      "role": "estacion",
+      "segment": "Tecnología",
+      "x": 695,
+      "y": 316,
+      "weaknesses": [
+        "weak_credentials"
+      ],
+      "security": 0.54,
+      "criticality": 2
+    },
+    {
+      "id": "ti-srv",
+      "name": "TI-FILES",
+      "role": "servidor",
+      "segment": "Tecnología",
+      "x": 695,
+      "y": 398,
+      "weaknesses": [
+        "weak_credentials",
+        "excessive_trust"
+      ],
+      "security": 0.54,
+      "criticality": 4
+    },
+    {
+      "id": "print-srv",
+      "name": "PRINT-SRV",
+      "role": "servidor",
+      "segment": "Impresión",
+      "x": 845,
+      "y": 70,
+      "weaknesses": [
+        "unpatched_service",
+        "excessive_trust"
+      ],
+      "security": 0.21,
+      "criticality": 4
+    },
+    {
+      "id": "print-01",
+      "name": "PRINT-01",
+      "role": "iot",
+      "segment": "Impresoras",
+      "x": 845,
+      "y": 152,
+      "weaknesses": [
+        "unpatched_service",
+        "weak_credentials"
+      ],
+      "security": 0.16,
+      "criticality": 2
+    },
+    {
+      "id": "print-02",
+      "name": "PRINT-02",
+      "role": "iot",
+      "segment": "Impresoras",
+      "x": 845,
+      "y": 234,
+      "weaknesses": [
+        "unpatched_service",
+        "weak_credentials"
+      ],
+      "security": 0.2,
+      "criticality": 2
+    },
+    {
+      "id": "print-03",
+      "name": "PRINT-03",
+      "role": "iot",
+      "segment": "Impresoras",
+      "x": 845,
+      "y": 316,
+      "weaknesses": [
+        "unpatched_service",
+        "weak_credentials"
+      ],
+      "security": 0.24,
+      "criticality": 2
+    },
+    {
+      "id": "erp-db",
+      "name": "BD-ERP",
+      "role": "base_datos",
+      "segment": "Datos",
+      "x": 845,
+      "y": 398,
+      "weaknesses": [
+        "unpatched_service",
+        "excessive_trust"
+      ],
+      "security": 0.56,
+      "criticality": 5
+    }
+  ],
+  "edges": [
+    {
+      "source": "ven-pc01",
+      "target": "ven-pc02",
+      "protocol": "smb",
+      "allowed": true
+    },
+    {
+      "source": "ven-pc02",
+      "target": "ven-pc03",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "ven-pc03",
+      "target": "ven-pc04",
+      "protocol": "smb",
+      "allowed": true
+    },
+    {
+      "source": "ven-pc01",
+      "target": "ven-pc03",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "ven-pc01",
+      "target": "ven-srv",
+      "protocol": "smb",
+      "allowed": true
+    },
+    {
+      "source": "ven-pc02",
+      "target": "ven-srv",
+      "protocol": "smb",
+      "allowed": true
+    },
+    {
+      "source": "ven-pc03",
+      "target": "ven-srv",
+      "protocol": "smb",
+      "allowed": true
+    },
+    {
+      "source": "ven-pc04",
+      "target": "ven-srv",
+      "protocol": "smb",
+      "allowed": true
+    },
+    {
+      "source": "rh-pc01",
+      "target": "rh-pc02",
+      "protocol": "smb",
+      "allowed": true
+    },
+    {
+      "source": "rh-pc02",
+      "target": "rh-pc03",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "rh-pc03",
+      "target": "rh-pc04",
+      "protocol": "smb",
+      "allowed": true
+    },
+    {
+      "source": "rh-pc01",
+      "target": "rh-pc03",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "rh-pc01",
+      "target": "rh-srv",
+      "protocol": "smb",
+      "allowed": true
+    },
+    {
+      "source": "rh-pc02",
+      "target": "rh-srv",
+      "protocol": "smb",
+      "allowed": true
+    },
+    {
+      "source": "rh-pc03",
+      "target": "rh-srv",
+      "protocol": "smb",
+      "allowed": true
+    },
+    {
+      "source": "rh-pc04",
+      "target": "rh-srv",
+      "protocol": "smb",
+      "allowed": true
+    },
+    {
+      "source": "fin-pc01",
+      "target": "fin-pc02",
+      "protocol": "smb",
+      "allowed": true
+    },
+    {
+      "source": "fin-pc02",
+      "target": "fin-pc03",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "fin-pc03",
+      "target": "fin-pc04",
+      "protocol": "smb",
+      "allowed": true
+    },
+    {
+      "source": "fin-pc01",
+      "target": "fin-pc03",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "fin-pc01",
+      "target": "fin-srv",
+      "protocol": "smb",
+      "allowed": true
+    },
+    {
+      "source": "fin-pc02",
+      "target": "fin-srv",
+      "protocol": "smb",
+      "allowed": true
+    },
+    {
+      "source": "fin-pc03",
+      "target": "fin-srv",
+      "protocol": "smb",
+      "allowed": true
+    },
+    {
+      "source": "fin-pc04",
+      "target": "fin-srv",
+      "protocol": "smb",
+      "allowed": true
+    },
+    {
+      "source": "ops-pc01",
+      "target": "ops-pc02",
+      "protocol": "smb",
+      "allowed": true
+    },
+    {
+      "source": "ops-pc02",
+      "target": "ops-pc03",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "ops-pc03",
+      "target": "ops-pc04",
+      "protocol": "smb",
+      "allowed": true
+    },
+    {
+      "source": "ops-pc01",
+      "target": "ops-pc03",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "ops-pc01",
+      "target": "ops-srv",
+      "protocol": "smb",
+      "allowed": true
+    },
+    {
+      "source": "ops-pc02",
+      "target": "ops-srv",
+      "protocol": "smb",
+      "allowed": true
+    },
+    {
+      "source": "ops-pc03",
+      "target": "ops-srv",
+      "protocol": "smb",
+      "allowed": true
+    },
+    {
+      "source": "ops-pc04",
+      "target": "ops-srv",
+      "protocol": "smb",
+      "allowed": true
+    },
+    {
+      "source": "ti-pc01",
+      "target": "ti-pc02",
+      "protocol": "smb",
+      "allowed": true
+    },
+    {
+      "source": "ti-pc02",
+      "target": "ti-pc03",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "ti-pc03",
+      "target": "ti-pc04",
+      "protocol": "smb",
+      "allowed": true
+    },
+    {
+      "source": "ti-pc01",
+      "target": "ti-pc03",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "ti-pc01",
+      "target": "ti-srv",
+      "protocol": "smb",
+      "allowed": true
+    },
+    {
+      "source": "ti-pc02",
+      "target": "ti-srv",
+      "protocol": "smb",
+      "allowed": true
+    },
+    {
+      "source": "ti-pc03",
+      "target": "ti-srv",
+      "protocol": "smb",
+      "allowed": true
+    },
+    {
+      "source": "ti-pc04",
+      "target": "ti-srv",
+      "protocol": "smb",
+      "allowed": true
+    },
+    {
+      "source": "ven-pc01",
+      "target": "print-srv",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "ven-pc02",
+      "target": "print-srv",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "ven-pc03",
+      "target": "print-srv",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "ven-pc04",
+      "target": "print-srv",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "rh-pc01",
+      "target": "print-srv",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "rh-pc02",
+      "target": "print-srv",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "rh-pc03",
+      "target": "print-srv",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "rh-pc04",
+      "target": "print-srv",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "fin-pc01",
+      "target": "print-srv",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "fin-pc02",
+      "target": "print-srv",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "fin-pc03",
+      "target": "print-srv",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "fin-pc04",
+      "target": "print-srv",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "ops-pc01",
+      "target": "print-srv",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "ops-pc02",
+      "target": "print-srv",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "ops-pc03",
+      "target": "print-srv",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "ops-pc04",
+      "target": "print-srv",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "ti-pc01",
+      "target": "print-srv",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "ti-pc02",
+      "target": "print-srv",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "ti-pc03",
+      "target": "print-srv",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "ti-pc04",
+      "target": "print-srv",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "print-srv",
+      "target": "print-01",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "print-srv",
+      "target": "print-02",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "print-srv",
+      "target": "print-03",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "print-01",
+      "target": "ven-pc01",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "print-02",
+      "target": "ven-pc01",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "print-03",
+      "target": "ven-pc01",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "print-srv",
+      "target": "ven-pc02",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "ven-pc03",
+      "target": "print-01",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "print-01",
+      "target": "rh-pc01",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "print-02",
+      "target": "rh-pc01",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "print-03",
+      "target": "rh-pc01",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "print-srv",
+      "target": "rh-pc02",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "rh-pc03",
+      "target": "print-01",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "print-01",
+      "target": "fin-pc01",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "print-02",
+      "target": "fin-pc01",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "print-03",
+      "target": "fin-pc01",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "print-srv",
+      "target": "fin-pc02",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "fin-pc03",
+      "target": "print-01",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "print-01",
+      "target": "ops-pc01",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "print-02",
+      "target": "ops-pc01",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "print-03",
+      "target": "ops-pc01",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "print-srv",
+      "target": "ops-pc02",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "ops-pc03",
+      "target": "print-01",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "print-01",
+      "target": "ti-pc01",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "print-02",
+      "target": "ti-pc01",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "print-03",
+      "target": "ti-pc01",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "print-srv",
+      "target": "ti-pc02",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "ti-pc03",
+      "target": "print-01",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "ti-pc01",
+      "target": "print-01",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "ti-pc01",
+      "target": "print-02",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "ti-pc01",
+      "target": "print-03",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "ven-pc01",
+      "target": "rh-pc01",
+      "protocol": "smb",
+      "allowed": true
+    },
+    {
+      "source": "ven-pc02",
+      "target": "rh-pc03",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "ven-srv",
+      "target": "rh-srv",
+      "protocol": "smb",
+      "allowed": true
+    },
+    {
+      "source": "rh-pc01",
+      "target": "fin-pc01",
+      "protocol": "smb",
+      "allowed": true
+    },
+    {
+      "source": "rh-pc02",
+      "target": "fin-pc03",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "rh-srv",
+      "target": "fin-srv",
+      "protocol": "smb",
+      "allowed": true
+    },
+    {
+      "source": "fin-pc01",
+      "target": "ops-pc01",
+      "protocol": "smb",
+      "allowed": true
+    },
+    {
+      "source": "fin-pc02",
+      "target": "ops-pc03",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "fin-srv",
+      "target": "ops-srv",
+      "protocol": "smb",
+      "allowed": true
+    },
+    {
+      "source": "ops-pc01",
+      "target": "ti-pc01",
+      "protocol": "smb",
+      "allowed": true
+    },
+    {
+      "source": "ops-pc02",
+      "target": "ti-pc03",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "ops-srv",
+      "target": "ti-srv",
+      "protocol": "smb",
+      "allowed": true
+    },
+    {
+      "source": "ti-pc01",
+      "target": "ven-pc01",
+      "protocol": "smb",
+      "allowed": true
+    },
+    {
+      "source": "ti-pc02",
+      "target": "ven-pc03",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "ti-srv",
+      "target": "ven-srv",
+      "protocol": "smb",
+      "allowed": true
+    },
+    {
+      "source": "fin-srv",
+      "target": "erp-db",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "ops-srv",
+      "target": "erp-db",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "erp-db",
+      "target": "fin-srv",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "erp-db",
+      "target": "ops-srv",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "ven-srv",
+      "target": "erp-db",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "rh-srv",
+      "target": "erp-db",
+      "protocol": "tcp",
+      "allowed": true
+    }
+  ],
+  "entry_id": "ven-pc01",
+  "attack_id": "worm",
+  "attack": {
+    "base_success": 0.95,
+    "detectability": 0.78,
+    "attempts_per_tick": 3
+  },
+  "defense": {
+    "ids_enabled": true,
+    "auto_isolate": false,
+    "sensitivity": 0.82,
+    "alert_threshold": 3,
+    "visibility": "all"
+  },
+  "max_ticks": 18,
+  "seed": 42
+}

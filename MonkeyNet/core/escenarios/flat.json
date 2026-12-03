@@ -1,0 +1,176 @@
+{
+  "name": "Oficina abierta",
+  "description": "Red con conexiones permisivas entre estaciones y servidores.",
+  "nodes": [
+    {
+      "id": "pc-01",
+      "name": "PC-VENTAS",
+      "role": "estacion",
+      "segment": "Usuarios",
+      "x": 110,
+      "y": 140,
+      "weaknesses": [
+        "weak_credentials",
+        "unpatched_service"
+      ],
+      "security": 0.12,
+      "criticality": 2
+    },
+    {
+      "id": "pc-02",
+      "name": "PC-CONTAB",
+      "role": "estacion",
+      "segment": "Usuarios",
+      "x": 370,
+      "y": 95,
+      "weaknesses": [
+        "weak_credentials",
+        "unpatched_service"
+      ],
+      "security": 0.2,
+      "criticality": 2
+    },
+    {
+      "id": "pc-03",
+      "name": "PC-RH",
+      "role": "estacion",
+      "segment": "Usuarios",
+      "x": 370,
+      "y": 285,
+      "weaknesses": [
+        "unpatched_service",
+        "excessive_trust"
+      ],
+      "security": 0.2,
+      "criticality": 2
+    },
+    {
+      "id": "file-01",
+      "name": "ARCHIVOS",
+      "role": "servidor",
+      "segment": "Servidores",
+      "x": 635,
+      "y": 105,
+      "weaknesses": [
+        "weak_credentials",
+        "unpatched_service",
+        "excessive_trust"
+      ],
+      "security": 0.17,
+      "criticality": 4
+    },
+    {
+      "id": "app-01",
+      "name": "APP-01",
+      "role": "servidor",
+      "segment": "Servidores",
+      "x": 625,
+      "y": 305,
+      "weaknesses": [
+        "unpatched_service",
+        "exposed_service",
+        "excessive_trust"
+      ],
+      "security": 0.22,
+      "criticality": 3
+    },
+    {
+      "id": "db-01",
+      "name": "DATOS",
+      "role": "base_datos",
+      "segment": "Datos",
+      "x": 860,
+      "y": 205,
+      "weaknesses": [
+        "unpatched_service",
+        "excessive_trust"
+      ],
+      "security": 0.23,
+      "criticality": 5
+    }
+  ],
+  "edges": [
+    {
+      "source": "pc-01",
+      "target": "pc-02",
+      "protocol": "smb",
+      "allowed": true
+    },
+    {
+      "source": "pc-01",
+      "target": "pc-03",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "pc-01",
+      "target": "file-01",
+      "protocol": "smb",
+      "allowed": true
+    },
+    {
+      "source": "pc-02",
+      "target": "pc-03",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "pc-02",
+      "target": "file-01",
+      "protocol": "smb",
+      "allowed": true
+    },
+    {
+      "source": "pc-02",
+      "target": "app-01",
+      "protocol": "ssh",
+      "allowed": true
+    },
+    {
+      "source": "pc-03",
+      "target": "app-01",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "file-01",
+      "target": "app-01",
+      "protocol": "api",
+      "allowed": true
+    },
+    {
+      "source": "file-01",
+      "target": "db-01",
+      "protocol": "smb",
+      "allowed": true
+    },
+    {
+      "source": "app-01",
+      "target": "db-01",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "file-01",
+      "target": "pc-02",
+      "protocol": "smb",
+      "allowed": true
+    },
+    {
+      "source": "app-01",
+      "target": "pc-03",
+      "protocol": "tcp",
+      "allowed": true
+    }
+  ],
+  "entry_id": "pc-01",
+  "attack_id": "worm",
+  "defense": {
+    "ids_enabled": false,
+    "auto_isolate": false,
+    "sensitivity": 0.65,
+    "alert_threshold": 2
+  },
+  "max_ticks": 12,
+  "seed": 42
+}

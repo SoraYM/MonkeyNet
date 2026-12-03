@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0a111e">
+    <title>MonkeyNet</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <header class="sidebar-top">
+          <div class="brand-mark">M</div>
+          <div>
+            <strong>MONKEY<span>NET</span></strong>
+            <small>PROPAGACIÓN DE ATAQUES</small>
+          </div>
+        </header>
+
+        <div class="sidebar-scroll">
+          <div class="section-heading">
+            ESCENARIO <span class="line"></span>
+          </div>
+
+          <label for="preset">Topología predefinida</label>
+          <select id="preset"></select>
+
+          <label for="scenario-name">Nombre del escenario</label>
+          <input id="scenario-name" maxlength="72" spellcheck="false">
+
+          <div class="field-row">
+            <div>
+              <label for="entry">Nodo de entrada</label>
+              <select id="entry"></select>
+            </div>
+            <div>
+              <label for="seed">Semilla</label>
+              <input id="seed" type="number" min="0" max="999999999" step="1">
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div>
+              <label for="ticks">Turnos máximos</label>
+              <input id="ticks" type="number" min="1" max="60" step="1">
+            </div>
+            <div>
+              <label for="speed">Reproducción</label>
+              <select id="speed">
+                <option value="1600">Lenta (0.7x)</option>
+                <option value="1200" selected>Normal (1x)</option>
+                <option value="360">Rápida (2x)</option>
+                <option value="160">Muy rápida (4x)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="section-heading">
+            ATAQUE <span class="line"></span>
+          </div>
+
+          <label for="attack">Tipo de ataque</label>
+          <select id="attack"></select>
+          <p class="hint" id="attack-help"></p>
+          <p class="hint" id="attack-compatibility"></p>
+
+          <div class="range-title">
+            <label for="success">Probabilidad base de éxito</label>
+            <strong id="success-val">-</strong>
+          </div>
+          <input type="range" id="success" min="0" max="100" step="1">
+
+          <div class="range-title">
+            <label for="detection">Detectabilidad</label>
+            <strong id="detection-val">-</strong>
+          </div>
+          <input type="range" id="detection" min="0" max="100" step="1">
+
+          <div class="range-title">
+            <label for="attempts">Intentos por equipo y turno</label>
+            <strong id="attempts-val">-</strong>
+          </div>
+          <input type="range" id="attempts" min="1" max="5" step="1">
+
+          <div class="section-heading">
+            DEFENSA <span class="line"></span>
+          </div>
+
+          <label class="toggle-row">
+            <span><b>IDS activo</b><small>Emite alertas, no bloquea</small></span>
+            <input type="checkbox" id="ids">
+          </label>
+          <label class="toggle-row">
+            <span><b>Aislamiento automático</b><small>Al detectar, contiene en el siguiente turno</small></span>
+            <input type="checkbox" id="isolate">
+          </label>
+
+          <div class="range-title">
+            <label for="sensitivity">Sensibilidad de detección</label>
+            <strong id="sensitivity-val">-</strong>
+          </div>
+          <input type="range" id="sensitivity" min="0" max="100" step="1">
+
+          <label for="visibility">Dónde observa el IDS</label>
+          <select id="visibility"></select>
+          <p class="hint">El IDS solo puede detectar las conexiones que están dentro de su cobertura.</p>
+
+          <div class="edge-list-header">REGLAS DE DETECCIÓN <span id="enabled-rules">-</span></div>
+          <p class="hint">Cada regla avisa cuando un equipo acumula cierta actividad en el número de turnos elegido.</p>
+          <div id="rule-list" class="rule-list"></div>
+
+          <div class="section-heading">
+            EDITAR TOPOLOGÍA <span class="line"></span>
+          </div>
+
+          <div class="sidebar-buttons">
+            <button id="add-node" class="button secondary" type="button">+ Añadir nodo</button>
+            <button id="restore" class="button ghost" type="button">Restaurar</button>
+          </div>
+
+          <p class="hint">Haz clic en un nodo para editarlo o arrástralo. Haz clic en una línea del mapa o en "Editar" para cambiar un enlace. Los enlaces son direccionales.</p>
+          <p class="hint">Una ruta bloqueada no se atraviesa directamente. Un segmento restringido puede tener excepciones permitidas que sí permitan un movimiento lateral.</p>
+
+          <div class="edge-editor" id="edge-editor">
+            <div class="edge-editor-heading" id="edge-editor-title">Nuevo enlace</div>
+            <div class="field-row">
+              <div>
+                <label for="edge-from">Desde</label>
+                <select id="edge-from"></select>
+              </div>
+              <div>
+                <label for="edge-to">Hacia</label>
+                <select id="edge-to"></select>
+              </div>
+            </div>
+            <div class="field-row">
+              <div>
+                <label for="edge-protocol">Protocolo</label>
+                <select id="edge-protocol"></select>
+              </div>
+              <div>
+                <label class="edge-check"><input id="edge-allowed" type="checkbox" checked> Permitido</label>
+              </div>
+            </div>
+            <button class="button secondary fill" id="add-edge" type="button">+ Añadir enlace</button>
+            <button class="button ghost fill" id="cancel-edge" type="button" hidden>Cancelar edición</button>
+          </div>
+
+          <div class="edge-list-header">ENLACES <span id="edge-count"></span></div>
+          <div id="edge-list" class="edge-list"></div>
+
+          <div class="section-heading">
+            GUARDAR / ABRIR <span class="line"></span>
+          </div>
+
+          <div class="sidebar-buttons">
+            <button id="save" class="button secondary" type="button">Exportar escenario</button>
+            <button id="import-trigger" class="button secondary" type="button">Importar JSON</button>
+          </div>
+          <input type="file" id="import-file" accept=".json,application/json" hidden>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <div class="eyebrow">SEGURIDAD DE RED / PROPAGACIÓN LATERAL</div>
+            <h1>Mapa de <span>propagación</span></h1>
+            <p>Configura la red y descubre hasta dónde puede avanzar una amenaza.</p>
+          </div>
+        </header>
+
+        <div id="warning" class="warning" hidden></div>
+
+        <section class="metrics">
+          <div class="metric">
+            <div class="metric-label">EQUIPOS</div>
+            <strong id="m-nodes">-</strong>
+            <small>En la red</small>
+          </div>
+          <div class="metric">
+            <div class="metric-label">COMPROMETIDOS</div>
+            <strong class="red" id="m-compromised">-</strong>
+            <small id="m-coverage">- cobertura</small>
+          </div>
+          <div class="metric">
+            <div class="metric-label">INTENTOS BLOQUEADOS</div>
+            <strong class="green" id="m-blocked">-</strong>
+            <small id="m-attempts">- intentos totales</small>
+          </div>
+          <div class="metric">
+            <div class="metric-label">ALERTAS IDS</div>
+            <strong class="amber" id="m-alerts">-</strong>
+            <small id="m-isolated">- nodos aislados</small>
+          </div>
+        </section>
+
+        <section class="workspace">
+          <div class="panel map-panel">
+            <div class="panel-title">
+              <div>
+                <h2>Topología de red</h2>
+                <small id="topology-subtitle">Editor interactivo - Selecciona o arrastra equipos</small>
+              </div>
+              <span class="tag">MAPA DE CONEXIONES</span>
+            </div>
+            <div class="map-background">
+              <svg id="network" viewBox="0 0 960 500" aria-label="Mapa de equipos y conexiones" role="img"></svg>
+            </div>
+            <div class="legend">
+              <span><i class="dot healthy"></i> Sano</span>
+              <span><i class="dot compromised"></i> Comprometido</span>
+              <span><i class="dot isolated"></i> Aislado (comprometido)</span>
+              <span><i class="line-key blocked"></i> Bloqueado</span>
+              <span><i class="line-key active"></i> Intento</span>
+            </div>
+          </div>
+
+          <div class="panel inspector">
+            <div class="panel-title">
+              <div>
+                <h2>Inspector de nodos</h2>
+                <small>Propiedades y debilidades</small>
+              </div>
+              <span class="tag">EDITABLE</span>
+            </div>
+            <div class="inspector-body" id="inspector">
+              <div class="empty">Selecciona un nodo en el mapa para editarlo.</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel controls-panel">
+          <div class="play-row">
+            <div class="play-buttons">
+              <button id="run" type="button" class="button primary">Iniciar ataque</button>
+              <button id="play" class="button secondary" type="button" disabled>Reproducir</button>
+              <button id="previous" class="button icon-btn" type="button" disabled title="Turno anterior">&lt;</button>
+              <button id="next" class="button icon-btn" type="button" disabled title="Siguiente turno">&gt;</button>
+              <button id="reset-run" class="button ghost" type="button" disabled>Inicio</button>
+            </div>
+            <div class="play-status">
+              <b id="tick-label">SIN EJECUTAR</b>
+              <small id="run-status">Configura la red e inicia el ataque</small>
+            </div>
+          </div>
+
+          <div class="scrub-row">
+            <span>T0</span>
+            <input id="timeline" type="range" min="0" max="0" value="0" disabled>
+            <span id="last-tick">T-</span>
+          </div>
+        </section>
+
+        <section class="bottom-grid">
+          <div class="panel">
+            <div class="panel-title">
+              <div>
+                <h2>Registro de eventos</h2>
+                <small>Qué ocurrió en cada turno</small>
+              </div>
+              <span class="counter" id="events-count">0</span>
+            </div>
+            <div id="events" class="events">
+              <div class="empty">Aquí aparecerán los intentos, bloqueos y compromisos.</div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title">
+              <div>
+                <h2>Alertas y resultados</h2>
+                <small>Qué detectó el IDS</small>
+              </div>
+              <span class="counter amber" id="alerts-count">0</span>
+            </div>
+            <div id="alerts" class="alerts">
+              <div class="empty">Sin alertas todavía.</div>
+            </div>
+            <div class="summary-panel" id="summary">
+              Inicia el ataque para ver cuántos equipos alcanza y cómo responde la defensa.
+            </div>
+            <button id="export-result" type="button" class="button secondary export-result" disabled>Exportar resultado JSON</button>
+          </div>
+        </section>
+
+        <footer>MONKEYNET - SEGURIDAD DE RED - V2.3</footer>
+      </main>
+    </div>
+
+    <div id="toast" aria-live="polite" role="status"></div>
+  </body>
+</html>

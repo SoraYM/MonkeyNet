@@ -1,0 +1,146 @@
+{
+  "name": "Credenciales y acceso privilegiado",
+  "description": "Un equipo de soporte inicia con acceso remoto; las credenciales débiles permiten llegar a servidores críticos.",
+  "nodes": [
+    {
+      "id": "support",
+      "name": "SOPORTE",
+      "role": "estacion",
+      "segment": "Usuarios",
+      "x": 100,
+      "y": 210,
+      "weaknesses": [
+        "weak_credentials"
+      ],
+      "security": 0.2,
+      "criticality": 2
+    },
+    {
+      "id": "sales",
+      "name": "VENTAS",
+      "role": "estacion",
+      "segment": "Usuarios",
+      "x": 325,
+      "y": 80,
+      "weaknesses": [
+        "weak_credentials"
+      ],
+      "security": 0.2,
+      "criticality": 2
+    },
+    {
+      "id": "admin",
+      "name": "ADMIN",
+      "role": "administracion",
+      "segment": "Gestión",
+      "x": 335,
+      "y": 325,
+      "weaknesses": [
+        "weak_credentials",
+        "excessive_trust"
+      ],
+      "security": 0.32,
+      "criticality": 4
+    },
+    {
+      "id": "files",
+      "name": "ARCHIVOS",
+      "role": "servidor",
+      "segment": "Interno",
+      "x": 560,
+      "y": 80,
+      "weaknesses": [
+        "weak_credentials"
+      ],
+      "security": 0.24,
+      "criticality": 4
+    },
+    {
+      "id": "app",
+      "name": "ERP",
+      "role": "servidor",
+      "segment": "Aplicación",
+      "x": 570,
+      "y": 315,
+      "weaknesses": [
+        "weak_credentials"
+      ],
+      "security": 0.35,
+      "criticality": 4
+    },
+    {
+      "id": "db",
+      "name": "BD-FINANZAS",
+      "role": "base_datos",
+      "segment": "Datos",
+      "x": 850,
+      "y": 180,
+      "weaknesses": [
+        "weak_credentials"
+      ],
+      "security": 0.5,
+      "criticality": 5
+    }
+  ],
+  "edges": [
+    {
+      "source": "support",
+      "target": "sales",
+      "protocol": "rdp",
+      "allowed": true
+    },
+    {
+      "source": "support",
+      "target": "admin",
+      "protocol": "ssh",
+      "allowed": true
+    },
+    {
+      "source": "support",
+      "target": "files",
+      "protocol": "smb",
+      "allowed": false
+    },
+    {
+      "source": "sales",
+      "target": "files",
+      "protocol": "smb",
+      "allowed": true
+    },
+    {
+      "source": "admin",
+      "target": "app",
+      "protocol": "rdp",
+      "allowed": true
+    },
+    {
+      "source": "admin",
+      "target": "db",
+      "protocol": "ssh",
+      "allowed": false
+    },
+    {
+      "source": "files",
+      "target": "db",
+      "protocol": "smb",
+      "allowed": true
+    },
+    {
+      "source": "app",
+      "target": "db",
+      "protocol": "ssh",
+      "allowed": true
+    }
+  ],
+  "entry_id": "support",
+  "attack_id": "credentials",
+  "defense": {
+    "ids_enabled": true,
+    "auto_isolate": false,
+    "sensitivity": 0.88,
+    "alert_threshold": 2,
+    "visibility": "all"
+  },
+  "max_ticks": 12,
+  "seed": 42
+}

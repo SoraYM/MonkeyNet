@@ -1,0 +1,161 @@
+{
+  "name": "Empresa segmentada",
+  "description": "Red segmentada con bloqueos estrictos y dos excepciones autorizadas de servicio por las que un gusano podría pivotar hacia la DMZ y el servidor de archivos.",
+  "nodes": [
+    {
+      "id": "laptop",
+      "name": "LAPTOP-01",
+      "role": "estacion",
+      "segment": "Usuarios",
+      "x": 105,
+      "y": 195,
+      "weaknesses": [
+        "weak_credentials",
+        "unpatched_service"
+      ],
+      "security": 0.25,
+      "criticality": 2
+    },
+    {
+      "id": "pc-fin",
+      "name": "PC-FIN",
+      "role": "estacion",
+      "segment": "Finanzas",
+      "x": 345,
+      "y": 100,
+      "weaknesses": [
+        "weak_credentials",
+        "unpatched_service"
+      ],
+      "security": 0.3,
+      "criticality": 3
+    },
+    {
+      "id": "pc-rh",
+      "name": "PC-RH",
+      "role": "estacion",
+      "segment": "Recursos humanos",
+      "x": 345,
+      "y": 320,
+      "weaknesses": [
+        "unpatched_service"
+      ],
+      "security": 0.2,
+      "criticality": 2
+    },
+    {
+      "id": "web",
+      "name": "PORTAL",
+      "role": "web",
+      "segment": "DMZ",
+      "x": 610,
+      "y": 100,
+      "weaknesses": [
+        "exposed_service",
+        "unpatched_service"
+      ],
+      "security": 0.3,
+      "criticality": 3
+    },
+    {
+      "id": "file",
+      "name": "ARCHIVOS",
+      "role": "servidor",
+      "segment": "Interno",
+      "x": 625,
+      "y": 310,
+      "weaknesses": [
+        "weak_credentials",
+        "unpatched_service"
+      ],
+      "security": 0.28,
+      "criticality": 4
+    },
+    {
+      "id": "db",
+      "name": "BD-NÓMINA",
+      "role": "base_datos",
+      "segment": "Datos",
+      "x": 855,
+      "y": 205,
+      "weaknesses": [
+        "unpatched_service",
+        "excessive_trust"
+      ],
+      "security": 0.5,
+      "criticality": 5
+    }
+  ],
+  "edges": [
+    {
+      "source": "laptop",
+      "target": "pc-fin",
+      "protocol": "smb",
+      "allowed": false
+    },
+    {
+      "source": "laptop",
+      "target": "pc-rh",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "laptop",
+      "target": "file",
+      "protocol": "smb",
+      "allowed": false
+    },
+    {
+      "source": "pc-rh",
+      "target": "file",
+      "protocol": "smb",
+      "allowed": false
+    },
+    {
+      "source": "pc-fin",
+      "target": "file",
+      "protocol": "smb",
+      "allowed": true
+    },
+    {
+      "source": "file",
+      "target": "db",
+      "protocol": "tcp",
+      "allowed": false
+    },
+    {
+      "source": "web",
+      "target": "db",
+      "protocol": "api",
+      "allowed": false
+    },
+    {
+      "source": "web",
+      "target": "file",
+      "protocol": "tcp",
+      "allowed": true
+    },
+    {
+      "source": "pc-rh",
+      "target": "pc-fin",
+      "protocol": "tcp",
+      "allowed": false
+    },
+    {
+      "source": "pc-rh",
+      "target": "web",
+      "protocol": "tcp",
+      "allowed": true
+    }
+  ],
+  "entry_id": "laptop",
+  "attack_id": "worm",
+  "defense": {
+    "ids_enabled": true,
+    "auto_isolate": true,
+    "sensitivity": 0.9,
+    "alert_threshold": 1
+  },
+  "max_ticks": 12,
+  "seed": 42
+}

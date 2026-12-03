@@ -1,0 +1,170 @@
+{
+  "name": "Campus IoT y aislamiento",
+  "description": "Dispositivos MQTT inseguros conviven con una aplicación, pero los activos críticos están segmentados.",
+  "nodes": [
+    {
+      "id": "cam",
+      "name": "CAMARA-01",
+      "role": "iot",
+      "segment": "IoT",
+      "x": 110,
+      "y": 150,
+      "weaknesses": [
+        "unpatched_service"
+      ],
+      "security": 0.12,
+      "criticality": 2
+    },
+    {
+      "id": "thermo",
+      "name": "TERMOSTATO",
+      "role": "iot",
+      "segment": "IoT",
+      "x": 320,
+      "y": 80,
+      "weaknesses": [
+        "unpatched_service"
+      ],
+      "security": 0.16,
+      "criticality": 2
+    },
+    {
+      "id": "sensor",
+      "name": "SENSOR",
+      "role": "iot",
+      "segment": "IoT",
+      "x": 315,
+      "y": 310,
+      "weaknesses": [
+        "unpatched_service"
+      ],
+      "security": 0.23,
+      "criticality": 2
+    },
+    {
+      "id": "broker",
+      "name": "BROKER-MQTT",
+      "role": "servidor",
+      "segment": "Servicios",
+      "x": 560,
+      "y": 150,
+      "weaknesses": [
+        "unpatched_service"
+      ],
+      "security": 0.32,
+      "criticality": 4
+    },
+    {
+      "id": "portal",
+      "name": "PANEL",
+      "role": "web",
+      "segment": "Servicios",
+      "x": 550,
+      "y": 365,
+      "weaknesses": [
+        "unpatched_service"
+      ],
+      "security": 0.36,
+      "criticality": 3
+    },
+    {
+      "id": "control",
+      "name": "CONTROL",
+      "role": "administracion",
+      "segment": "Gestión",
+      "x": 805,
+      "y": 80,
+      "weaknesses": [
+        "unpatched_service"
+      ],
+      "security": 0.58,
+      "criticality": 5
+    },
+    {
+      "id": "db",
+      "name": "HISTORICO",
+      "role": "base_datos",
+      "segment": "Datos",
+      "x": 835,
+      "y": 315,
+      "weaknesses": [
+        "unpatched_service"
+      ],
+      "security": 0.62,
+      "criticality": 5
+    }
+  ],
+  "edges": [
+    {
+      "source": "cam",
+      "target": "thermo",
+      "protocol": "mqtt",
+      "allowed": true
+    },
+    {
+      "source": "cam",
+      "target": "sensor",
+      "protocol": "mqtt",
+      "allowed": true
+    },
+    {
+      "source": "cam",
+      "target": "broker",
+      "protocol": "mqtt",
+      "allowed": true
+    },
+    {
+      "source": "cam",
+      "target": "portal",
+      "protocol": "http",
+      "allowed": false
+    },
+    {
+      "source": "thermo",
+      "target": "broker",
+      "protocol": "mqtt",
+      "allowed": true
+    },
+    {
+      "source": "sensor",
+      "target": "broker",
+      "protocol": "mqtt",
+      "allowed": true
+    },
+    {
+      "source": "broker",
+      "target": "portal",
+      "protocol": "http",
+      "allowed": true
+    },
+    {
+      "source": "broker",
+      "target": "control",
+      "protocol": "tcp",
+      "allowed": false
+    },
+    {
+      "source": "portal",
+      "target": "db",
+      "protocol": "tcp",
+      "allowed": false
+    },
+    {
+      "source": "broker",
+      "target": "db",
+      "protocol": "tcp",
+      "allowed": false
+    }
+  ],
+  "entry_id": "cam",
+  "attack_id": "iot",
+  "defense": {
+    "ids_enabled": true,
+    "auto_isolate": true,
+    "sensitivity": 0.92,
+    "alert_threshold": 2,
+    "visibility": "all"
+  },
+  "max_ticks": 12,
+  "seed": 42
+}
