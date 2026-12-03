@@ -104,7 +104,7 @@ def main():
 
     server = ThreadingHTTPServer((args.host, args.port), Handler)
     url = f"http://{args.host}:{args.port}"
-    print(f"MonkeyNet v2.3 en {url}", flush=True)
+    print(f"MonkeyNet en {url}", flush=True)
 
     def handle_sigterm(_signum, _frame):
         threading.Thread(target=server.shutdown, daemon=True).start()
